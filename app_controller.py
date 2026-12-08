@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import pandas as pd
+
 from PyQt6.QtWidgets import QFileDialog, QMessageBox
 
 from MainWindow import MainWindow

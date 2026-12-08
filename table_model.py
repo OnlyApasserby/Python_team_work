@@ -11,22 +11,22 @@ class PandasTableModel(QAbstractTableModel):
 
     def __init__(self, df: pd.DataFrame | None = None, parent=None) -> None:
         super().__init__(parent)
-        self._df = df.reset_index(drop=True) if df is not None else pd.DataFrame()
+        self.df = df.reset_index(drop=True) if df is not None else pd.DataFrame()
 
     def rowCount(self, parent: QModelIndex = QModelIndex()) -> int:
         if parent.isValid():
             return 0
-        return len(self._df)
+        return len(self.df)
 
     def columnCount(self, parent: QModelIndex = QModelIndex()) -> int:
         if parent.isValid():
             return 0
-        return len(self._df.columns)
+        return len(self.df.columns)
 
     def data(self, index: QModelIndex, role: int = Qt.ItemDataRole.DisplayRole):
         if not index.isValid() or role != Qt.ItemDataRole.DisplayRole:
             return None
-        return str(self._df.iat[index.row(), index.column()])
+        return str(self.df.iat[index.row(), index.column()])
 
     def headerData(
         self,
@@ -37,10 +37,10 @@ class PandasTableModel(QAbstractTableModel):
         if role != Qt.ItemDataRole.DisplayRole:
             return None
         if orientation == Qt.Orientation.Horizontal:
-            return str(self._df.columns[section])
+            return str(self.df.columns[section])
         return str(section + 1)
 
     def set_dataframe(self, df: pd.DataFrame) -> None:
         self.beginResetModel()
-        self._df = df.reset_index(drop=True)
+        self.df = df.reset_index(drop=True)
         self.endResetModel()
