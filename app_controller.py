@@ -39,7 +39,7 @@ class AppController:
             self.df = df
             self.win.data_panel.set_preview_model(PandasTableModel(df))
             self.win.data_panel.set_shape(*df.shape)
-            self.win.data_panel.set_columns(df.columns)
+            self.win.data_panel.set_data_profile(df.columns)
             self.win.data_panel.set_summary(f"已导入：{path}")
             self.win.statusBar().showMessage(
                 f"已导入 {path}（{df.shape[0]} 行 × {df.shape[1]} 列）"
@@ -64,3 +64,23 @@ class AppController:
             QMessageBox.information(self.win, "提示", "请先导入数据。")
             return
         QMessageBox.information(self.win, "提示", "绘图模块尚未接入。")
+
+    @staticmethod
+    def _build_profile(df: pd.DataFrame, max_unique: int = 10) -> pd.DataFrame:
+        records = []
+        for col in df.columns:
+            s = df[col]
+            uniques = pd.unique(s.dropna())
+            shown = ", ".join(map(str, uniques[:max_unique]))
+            if len(uniques) > max_unique:
+                shown += f" ... (共{len(uniques)}个)"
+
+            records.append({
+                "列名": col,
+                "dtype": str(s.dtype),
+                "非空数": int(s.notna().sum()),
+                "缺失数": int(s.isna().sum()),
+                "唯一值数": int(s.nunique(dropna=True)),
+                "唯一值示例": shown,
+            })
+        return pd.DataFrame(records).set_index("列名")

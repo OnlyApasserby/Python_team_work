@@ -1,34 +1,25 @@
-from core import (clean_rules,coffee_dataset,dataset,validators)
+from core import Dataset
 from analysis import features,stats
 from visualization import charts
 import pandas as pd
 from pathlib import Path
 import os
-WORK_DIR = Path(os.getcwd()).resolve()
-PATH = WORK_DIR/"data"/"dirty_cafe_sales.csv"
-def get_content(path = PATH ):   
-    try:
-        df = pd.read_csv(path,encoding="utf-8-sig")
-        return df    
-    except FileNotFoundError:
-        print("请输入正确路径")
-    except UnicodeDecodeError:
-        df = pd.read_csv(path,encoding="latin-1")
-        return df
 def main():    
     while True:
         command = input("请输入命令：").strip()
         try:
             if command == "import":
-                path = input("请输入文件路径，默认为dirty_cafe_sale.csv:").strip()
+                path = input("请输入文件路径，留空为默认：dirty_cafe_sale.csv:").strip()
                 if path == "":
-                    print(get_content())
+                    df = Dataset.data()
+                    print(df)
                 else:
-                    print(get_content(path))
+                    df = Dataset.data()
+                    print(Dataset.data(path))
                 print("已导入，注意：重复的有效操作仅保留最后一次")
                 continue
             if command == "clean":
-                print("未接入功能，请稍后")
+                df = Dataset.clean()
                 continue
             if command == "analysis":
                 print("未接入功能，请稍后")

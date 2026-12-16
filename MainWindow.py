@@ -10,7 +10,6 @@ from PyQt6.QtWidgets import (
     QApplication,
     QHBoxLayout,
     QLabel,
-    QListWidget,
     QMainWindow,
     QSplitter,
     QTableView,
@@ -29,7 +28,7 @@ class DataOverviewPanel(QWidget):
         super().__init__(parent)
 
         self._shape_label = QLabel("行数：-    列数：-")
-        self._column_list = QListWidget()
+        self._data_profile = QTableView()
         self._preview = QTableView()
         self._preview.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers)
         self._preview.setAlternatingRowColors(True)
@@ -51,9 +50,9 @@ class DataOverviewPanel(QWidget):
     def set_shape(self, rows: int, columns: int) -> None:
         self._shape_label.setText(f"行数：{rows}    列数：{columns}")
 
-    def set_columns(self, names: Iterable[str]) -> None:
-        self._column_list.clear()
-        self._column_list.addItems([str(name) for name in names])
+    def set_data_profile(self, names: Iterable[str]) -> None:
+        self._data_profile.clear()
+        self._data_profile.addItems([str(name) for name in names])
 
     def set_summary(self, text: str) -> None:
         self._summary_label.setText(str(text))
