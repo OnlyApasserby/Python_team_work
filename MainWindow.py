@@ -26,22 +26,22 @@ class DataOverviewPanel(QWidget):
 
     def __init__(self, parent: QWidget | None = None) -> None:
         super().__init__(parent)
-
+        
+        self._column_list = QTableView()
+        self._column_list.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers)
+        self._column_list.setAlternatingRowColors(True)
         self._shape_label = QLabel("行数：-    列数：-")
-        self._data_profile = QTableView()
         self._preview = QTableView()
         self._preview.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers)
         self._preview.setAlternatingRowColors(True)
-        self._summary_label = QLabel("数据摘要：未加载")
-        self._summary_label.setWordWrap(True)
 
         layout = QVBoxLayout(self)
         layout.addWidget(self._shape_label)
-        layout.addWidget(QLabel("列信息"))
+        layout.addWidget(QLabel("数据概况"))
         layout.addWidget(self._column_list)
         layout.addWidget(QLabel("数据预览"))
         layout.addWidget(self._preview)
-        layout.addWidget(self._summary_label)
+
 
     def set_preview_model(self, model: QAbstractItemModel | None) -> None:
         """注入 PandasTableModel 等 QAbstractTableModel 实现。"""
@@ -50,18 +50,15 @@ class DataOverviewPanel(QWidget):
     def set_shape(self, rows: int, columns: int) -> None:
         self._shape_label.setText(f"行数：{rows}    列数：{columns}")
 
-    def set_data_profile(self, names: Iterable[str]) -> None:
-        self._data_profile.clear()
-        self._data_profile.addItems([str(name) for name in names])
+    def set_data_profile(self, model: QAbstractItemModel | None) -> None:
+        """注入数据概况模型（由 AppController._build_profile 生成）。"""
+        self._column_list.setModel(model)
 
-    def set_summary(self, text: str) -> None:
-        self._summary_label.setText(str(text))
 
     def clear(self) -> None:
-        self._preview.setModel(None)
-        self._column_list.clear()
+        self._column_list.setModel(None)
         self._shape_label.setText("行数：-    列数：-")
-        self._summary_label.setText("数据摘要：未加载")
+
 
 
 class ChartPanel(QWidget):

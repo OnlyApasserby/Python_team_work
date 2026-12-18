@@ -21,11 +21,11 @@ from typing import Any
 import pandas as pd
 
 try:  # 作为包导入
-    from .cleaning_rules import CleaningConfig, clean_dataframe, write_cleaning_report
+    from .clean_rules import CleaningConfig, clean_dataframe, write_cleaning_report
     from .dataset import Dataset, DatasetLoadError
     from .validators import REQUIRED_COLUMNS
 except ImportError:  # 直接执行本文件时
-    from cleaning_rules import CleaningConfig, clean_dataframe, write_cleaning_report  # type: ignore
+    from clean_rules import CleaningConfig, clean_dataframe, write_cleaning_report  # type: ignore
     from dataset import Dataset, DatasetLoadError  # type: ignore
     from validators import REQUIRED_COLUMNS  # type: ignore
 

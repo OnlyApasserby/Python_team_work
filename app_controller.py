@@ -4,6 +4,7 @@ import pandas as pd
 
 from PyQt6.QtWidgets import QFileDialog, QMessageBox
 
+from core import CoffeeSalesDataset, DatasetLoadError
 from MainWindow import MainWindow
 from table_model import PandasTableModel
 
@@ -15,6 +16,7 @@ class AppController:
 
     def __init__(self, win: MainWindow) -> None:
         self.win = win
+        self.ds: CoffeeSalesDataset | None = None
         self.df: pd.DataFrame | None = None
         win.importRequested.connect(self.on_import)
         win.cleanRequested.connect(self.on_clean)
@@ -31,27 +33,34 @@ class AppController:
         if not path:
             return
         try:
-            try:
-                df = pd.read_csv(path, encoding="utf-8-sig")
-            except UnicodeDecodeError as e:
-                QMessageBox.information(self.win,f"{e}非UTF-8编码格式")
-                df = pd.read_csv(path, encoding="latin-1")
+            ds = CoffeeSalesDataset.load(path)
+            df = ds.data
+            self.ds = ds
             self.df = df
             self.win.data_panel.set_preview_model(PandasTableModel(df))
             self.win.data_panel.set_shape(*df.shape)
-            self.win.data_panel.set_data_profile(df.columns)
-            self.win.data_panel.set_summary(f"已导入：{path}")
+            profile = self._build_profile(df).reset_index()
+            self.win.data_panel.set_data_profile(PandasTableModel(profile))
             self.win.statusBar().showMessage(
                 f"已导入 {path}（{df.shape[0]} 行 × {df.shape[1]} 列）"
             )
-        except Exception as exc:
+        except DatasetLoadError as exc:
             QMessageBox.critical(self.win, "导入失败", f"无法读取文件：\n{exc}")
+        except Exception as exc:
+            QMessageBox.critical(self.win, "导入失败", f"未知错误：\n{exc}")
 
     def on_clean(self) -> None:
         if self.df is None:
             QMessageBox.information(self.win, "提示", "请先导入数据。")
             return
-        QMessageBox.information(self.win, "提示", "数据清洗模块尚未接入。")
+        cleaned,report=self.ds.clean()
+        self.cleaned_df = cleaned
+        self.win.data_panel.set_preview_model(PandasTableModel(cleaned))
+        self.win.data_panel.set_shape(*cleaned.shape)
+        profile = self._build_profile(cleaned).reset_index()
+        self.win.data_panel.set_data_profile(PandasTableModel(profile))
+
+        QMessageBox.information(self.win, "提示", "已完成清洗。")
 
     def on_analyze(self) -> None:
         if self.df is None:

@@ -1,6 +1,6 @@
 """B 负责的数据加载与清洗核心包。"""
 
-from .cleaning_rules import CleaningConfig, clean_dataframe, write_cleaning_report
+from .clean_rules import CleaningConfig, clean_dataframe, write_cleaning_report
 from .dataset import Dataset, DatasetLoadError
 
 __all__ = [

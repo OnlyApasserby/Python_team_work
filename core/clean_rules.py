@@ -8,7 +8,6 @@
 
 from __future__ import annotations
 
-import csv
 from collections.abc import Mapping
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -754,11 +753,12 @@ def write_cleaning_report(report: Mapping[str, Any], path: str | Path) -> Path:
         if isinstance(stats, Mapping):
             for key, value in stats.items():
                 _add_row(rows, "derived", name, key, value)
-
-    with out_path.open("w", encoding="utf-8-sig", newline="") as fh:
-        writer = csv.writer(fh)
-        writer.writerow(["section", "item", "metric", "value", "note"])
-        writer.writerows(rows)
+    
+    out_df = pd.DataFrame(
+        rows,
+        columns=["section", "item", "metric", "value", "note"],
+    )
+    out_df.to_csv(out_path, index=False, encoding="utf-8-sig")
     return out_path
 
 
