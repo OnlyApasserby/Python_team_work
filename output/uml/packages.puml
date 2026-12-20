@@ -1,0 +1,57 @@
+@startuml packages
+set namespaceSeparator none
+package "MainWindow" as MainWindow #77AADD {
+}
+package "analysis" as analysis #99DDFF {
+}
+package "analysis.features" as analysis.features #99DDFF {
+}
+package "analysis.stats" as analysis.stats #99DDFF {
+}
+package "app_controller" as app_controller #44BB99 {
+}
+package "core" as core #BBCC33 {
+}
+package "core.clean_rules" as core.clean_rules #BBCC33 {
+}
+package "core.coffee_dataset" as core.coffee_dataset #BBCC33 {
+}
+package "core.dataset" as core.dataset #BBCC33 {
+}
+package "core.validators" as core.validators #BBCC33 {
+}
+package "gui_main" as gui_main #AAAA00 {
+}
+package "main" as main #EEDD88 {
+}
+package "table_model" as table_model #EE8866 {
+}
+package "visualization" as visualization #FFAABB {
+}
+package "visualization.charts" as visualization.charts #FFAABB {
+}
+analysis --> analysis.features
+analysis --> analysis.stats
+analysis.features --> core.validators
+analysis.stats --> analysis.features
+analysis.stats --> core.validators
+app_controller --> MainWindow
+app_controller --> analysis
+app_controller --> core
+app_controller --> table_model
+app_controller --> visualization
+core --> core.clean_rules
+core --> core.coffee_dataset
+core --> core.dataset
+core.clean_rules --> core.validators
+core.coffee_dataset --> core.clean_rules
+core.coffee_dataset --> core.dataset
+core.coffee_dataset --> core.validators
+gui_main --> MainWindow
+gui_main --> app_controller
+main --> analysis
+main --> core
+main --> visualization
+visualization --> visualization.charts
+visualization.charts --> analysis.stats
+@enduml

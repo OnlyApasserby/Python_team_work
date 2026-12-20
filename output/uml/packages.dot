@@ -1,0 +1,43 @@
+digraph "packages" {
+rankdir=BT
+charset="utf-8"
+"MainWindow" [color="#77AADD", label=<MainWindow>, shape="box", style="filled"];
+"analysis" [color="#99DDFF", label=<analysis>, shape="box", style="filled"];
+"analysis.features" [color="#99DDFF", label=<analysis.features>, shape="box", style="filled"];
+"analysis.stats" [color="#99DDFF", label=<analysis.stats>, shape="box", style="filled"];
+"app_controller" [color="#44BB99", label=<app_controller>, shape="box", style="filled"];
+"core" [color="#BBCC33", label=<core>, shape="box", style="filled"];
+"core.clean_rules" [color="#BBCC33", label=<core.clean_rules>, shape="box", style="filled"];
+"core.coffee_dataset" [color="#BBCC33", label=<core.coffee_dataset>, shape="box", style="filled"];
+"core.dataset" [color="#BBCC33", label=<core.dataset>, shape="box", style="filled"];
+"core.validators" [color="#BBCC33", label=<core.validators>, shape="box", style="filled"];
+"gui_main" [color="#AAAA00", label=<gui_main>, shape="box", style="filled"];
+"main" [color="#EEDD88", label=<main>, shape="box", style="filled"];
+"table_model" [color="#EE8866", label=<table_model>, shape="box", style="filled"];
+"visualization" [color="#FFAABB", label=<visualization>, shape="box", style="filled"];
+"visualization.charts" [color="#FFAABB", label=<visualization.charts>, shape="box", style="filled"];
+"analysis" -> "analysis.features" [arrowhead="open", arrowtail="none"];
+"analysis" -> "analysis.stats" [arrowhead="open", arrowtail="none"];
+"analysis.features" -> "core.validators" [arrowhead="open", arrowtail="none"];
+"analysis.stats" -> "analysis.features" [arrowhead="open", arrowtail="none"];
+"analysis.stats" -> "core.validators" [arrowhead="open", arrowtail="none"];
+"app_controller" -> "MainWindow" [arrowhead="open", arrowtail="none"];
+"app_controller" -> "analysis" [arrowhead="open", arrowtail="none"];
+"app_controller" -> "core" [arrowhead="open", arrowtail="none"];
+"app_controller" -> "table_model" [arrowhead="open", arrowtail="none"];
+"app_controller" -> "visualization" [arrowhead="open", arrowtail="none"];
+"core" -> "core.clean_rules" [arrowhead="open", arrowtail="none"];
+"core" -> "core.coffee_dataset" [arrowhead="open", arrowtail="none"];
+"core" -> "core.dataset" [arrowhead="open", arrowtail="none"];
+"core.clean_rules" -> "core.validators" [arrowhead="open", arrowtail="none"];
+"core.coffee_dataset" -> "core.clean_rules" [arrowhead="open", arrowtail="none"];
+"core.coffee_dataset" -> "core.dataset" [arrowhead="open", arrowtail="none"];
+"core.coffee_dataset" -> "core.validators" [arrowhead="open", arrowtail="none"];
+"gui_main" -> "MainWindow" [arrowhead="open", arrowtail="none"];
+"gui_main" -> "app_controller" [arrowhead="open", arrowtail="none"];
+"main" -> "analysis" [arrowhead="open", arrowtail="none"];
+"main" -> "core" [arrowhead="open", arrowtail="none"];
+"main" -> "visualization" [arrowhead="open", arrowtail="none"];
+"visualization" -> "visualization.charts" [arrowhead="open", arrowtail="none"];
+"visualization.charts" -> "analysis.stats" [arrowhead="open", arrowtail="none"];
+}

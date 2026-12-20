@@ -1,0 +1,79 @@
+<html>
+  <body>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+      <div class="mermaid">
+    
+        classDiagram
+          class MainWindow {
+          }
+          style MainWindow fill:#77AADD
+          class analysis {
+          }
+          style analysis fill:#99DDFF
+          class features {
+          }
+          style features fill:#99DDFF
+          class stats {
+          }
+          style stats fill:#99DDFF
+          class app_controller {
+          }
+          style app_controller fill:#44BB99
+          class core {
+          }
+          style core fill:#BBCC33
+          class clean_rules {
+          }
+          style clean_rules fill:#BBCC33
+          class coffee_dataset {
+          }
+          style coffee_dataset fill:#BBCC33
+          class dataset {
+          }
+          style dataset fill:#BBCC33
+          class validators {
+          }
+          style validators fill:#BBCC33
+          class gui_main {
+          }
+          style gui_main fill:#AAAA00
+          class main {
+          }
+          style main fill:#EEDD88
+          class table_model {
+          }
+          style table_model fill:#EE8866
+          class visualization {
+          }
+          style visualization fill:#FFAABB
+          class charts {
+          }
+          style charts fill:#FFAABB
+          analysis --> features
+          analysis --> stats
+          features --> validators
+          stats --> features
+          stats --> validators
+          app_controller --> MainWindow
+          app_controller --> analysis
+          app_controller --> core
+          app_controller --> table_model
+          app_controller --> visualization
+          core --> clean_rules
+          core --> coffee_dataset
+          core --> dataset
+          clean_rules --> validators
+          coffee_dataset --> clean_rules
+          coffee_dataset --> dataset
+          coffee_dataset --> validators
+          gui_main --> MainWindow
+          gui_main --> app_controller
+          main --> analysis
+          main --> core
+          main --> visualization
+          visualization --> charts
+          charts --> stats
+  
+       </div>
+  </body>
+</html>

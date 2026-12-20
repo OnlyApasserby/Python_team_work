@@ -1,0 +1,148 @@
+classDiagram
+  class AppController {
+    builder : ChartBuilder | None, NoneType
+    canvas : FigureCanvasQTAgg, NoneType
+    cleaned_df : NoneType, pd.DataFrame | None
+    df : pd.DataFrame | None
+    ds : CoffeeSalesDataset | None
+    report : NoneType, dict | None
+    toolbar : NavigationToolbar2QT, NoneType
+    win
+    on_analyze() None
+    on_chart_changed(chart_name: str) None
+    on_clean() None
+    on_import() None
+    on_plot() None
+  }
+  style AppController fill:#44BB99
+  class ChartBuilder {
+    BLUE : str
+    CHART_METHODS : dict
+    DPI : int
+    DRAW_METHODS : dict
+    FIGSIZE : tuple
+    GRAY : str
+    GREEN : str
+    MAX_BARS : int
+    ORANGE : str
+    df : pd.DataFrame | None
+    build(name: str, df: pd.DataFrame | None) Figure
+    build_item_bar(df: pd.DataFrame | None) Figure
+    build_payment_pie(df: pd.DataFrame | None) Figure
+    build_qtagg(name: str, df: pd.DataFrame | None, parent: QWidget | None) tuple[FigureCanvasQTAgg, NavigationToolbar2QT]
+    build_trend_by_day(df: pd.DataFrame | None) Figure
+    chart_names() list[str]
+    draw(name: str, ax: Axes, df: pd.DataFrame | None) None
+    draw_item_bar(ax: Axes, df: pd.DataFrame | None) None
+    draw_payment_pie(ax: Axes, df: pd.DataFrame | None) None
+    draw_trend_by_day(ax: Axes, df: pd.DataFrame | None) None
+    render(figure: Figure, name: str, df: pd.DataFrame | None) Figure
+    render_qtagg(canvas: FigureCanvasQTAgg, toolbar: NavigationToolbar2QT | None, name: str, df: pd.DataFrame | None) Figure
+    save(fig: Figure, path: str) str
+    switch_chart(canvas: FigureCanvasQTAgg, toolbar: NavigationToolbar2QT | None, name: str, df: pd.DataFrame | None) Figure
+    to_qtagg(fig: Figure, parent: QWidget | None) tuple[FigureCanvasQTAgg, NavigationToolbar2QT]
+  }
+  style ChartBuilder fill:#FFAABB
+  class ChartPanel {
+    CHART_OPTIONS : tuple
+    chartChanged
+    chart_combo
+    clear_canvas() None
+    current_chart() str
+    current_label() str
+    select_chart(chart_name: str) bool
+    set_canvas(canvas: QWidget, toolbar: QWidget | None) None
+  }
+  style ChartPanel fill:#77AADD
+  class CleaningConfig {
+    category_fill : str
+    category_unknown_value : str
+    date_fill_value : str | None
+    derive_missing_total : bool
+    drop_duplicates : bool
+    drop_future_dates : bool
+    drop_missing_date : bool
+    drop_missing_item : bool
+    duplicate_keep : str
+    encoding_candidates : tuple[str, ...]
+    enforce_menu_prices : bool
+    item_aliases : dict[str, str]
+    mark_total_mismatch : bool
+    menu_prices : dict[str, float]
+    missing_tokens : tuple[str, ...]
+    numeric_fill : str
+    price_tolerance : float
+    recompute_total_mismatches : bool
+    sanitize_quantity : bool
+    total_tolerance : float
+    unknown_tokens : tuple[str, ...]
+  }
+  style CleaningConfig fill:#BBCC33
+  class CoffeeSalesDataset {
+    config : CleaningConfig | None
+    encoding : str | None
+    report : dict
+    source : str | None
+    clean(config: CleaningConfig | None) tuple[pd.DataFrame, dict[str, Any]]
+    load(path: str | Path, config: CleaningConfig | None) 'CoffeeSalesDataset'
+    write_cleaning_report(path: str | Path | None) Path
+  }
+  style CoffeeSalesDataset fill:#BBCC33
+  class DataOverviewPanel {
+    clear() None
+    set_data_profile(model: QAbstractItemModel | None) None
+    set_preview_model(model: QAbstractItemModel | None) None
+    set_shape(rows: int, columns: int) None
+  }
+  style DataOverviewPanel fill:#77AADD
+  class Dataset {
+    data : DataFrame
+    report : dict[str, Any]
+    calc_mean(column: str | None) float | None
+    clean() tuple[pd.DataFrame, dict[str, Any]]
+  }
+  style Dataset fill:#BBCC33
+  class DatasetLoadError {
+  }
+  style DatasetLoadError fill:#BBCC33
+  class MainWindow {
+    analyzeRequested
+    analyze_action
+    chart_panel
+    cleanRequested
+    clean_action
+    controller
+    data_panel
+    importRequested
+    import_action
+    plotRequested
+    plot_action
+    result_tabs
+    stats_panel
+    show_chart() None
+    show_stats() None
+  }
+  style MainWindow fill:#77AADD
+  class PandasTableModel {
+    df : DataFrame
+    columnCount(parent: QModelIndex) int
+    data(index: QModelIndex, role: int)
+    headerData(section: int, orientation: Qt.Orientation, role: int)
+    rowCount(parent: QModelIndex) int
+    set_dataframe(df: pd.DataFrame) None
+  }
+  style PandasTableModel fill:#EE8866
+  class StatsPanel {
+    clear() None
+    set_detail_model(model: QAbstractItemModel | None) None
+    set_summary_model(model: QAbstractItemModel | None) None
+  }
+  style StatsPanel fill:#77AADD
+  CoffeeSalesDataset --|> Dataset
+  CoffeeSalesDataset --> CleaningConfig : config
+  ChartPanel --* MainWindow : chart_panel
+  DataOverviewPanel --* MainWindow : data_panel
+  StatsPanel --* MainWindow : stats_panel
+  AppController --* MainWindow : controller
+  ChartBuilder --* AppController : builder
+  MainWindow --o AppController : win
