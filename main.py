@@ -53,8 +53,8 @@ def print_summary(cleaned: pd.DataFrame) ->None:
     print("=" * 60 + "\n")
 def main():    
     while True:
-        command = input("请输入命令：").strip()
         try:
+            command = input("请输入命令：").strip()
             if command == "import":
                 path = input("请输入文件路径，留空为默认：dirty_cafe_sale.csv:").strip()
                 if path == "":
@@ -88,6 +88,9 @@ def main():
         except FileNotFoundError:
             print("请输入有效路径")
             continue
+        except KeyboardInterrupt:
+            print("\nBye!")
+            break
         except Exception as e:
             print(f"未知错误{e}")
 
@@ -97,4 +100,5 @@ if __name__=="__main__":
     print("这是一个简单的数据清洗和统计分析工具包\n")
     print("你可以输入以下的命令来获取一些有用的结果\n")
     print("可用命令: import , clean , analysis ,chart")
+    print("如想退出，直接按Ctrl-C。")
     main()
